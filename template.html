@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Segmentasi Pelanggan Telco</title>
+  <link rel="icon" href="data:,">
+  {{ headContent() }}
+  <link rel="stylesheet" href="lib/lenis.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" aria-label="Navigasi bagian">
+  <span class="nav-brand">Telco<b>Segmen</b></span>
+  <div class="nav-links">
+    <a href="#segmen">Segmen</a>
+    <a href="#visual">Visual</a>
+    <a href="#profil">Profil</a>
+    <a href="#simulator">Simulator</a>
+    <a href="#aksi">Aksi</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero-blob b1"></div><div class="hero-blob b2"></div><div class="hero-blob b3"></div>
+  <div class="wrap">
+    <p class="eyebrow reveal">K-Prototypes · k = 3 · 7.043 pelanggan</p>
+    <h1 class="hero-title split">Siapa yang paling mungkin <em>pergi?</em></h1>
+    <p class="hero-lede reveal" id="takeaway">Memuat ringkasan…</p>
+
+    <div class="kpi-grid">
+      <div class="kpi reveal"><span class="kpi-lbl">Total pelanggan</span><span class="kpi-val" data-kpi="total" data-fmt="int">0</span></div>
+      <div class="kpi reveal"><span class="kpi-lbl">Pelanggan churn</span><span class="kpi-val" data-kpi="churn_n" data-fmt="int">0</span></div>
+      <div class="kpi reveal"><span class="kpi-lbl">Churn rate</span><span class="kpi-val"><span data-kpi="churn_rate" data-fmt="dec">0</span><small>%</small></span></div>
+      <div class="kpi reveal"><span class="kpi-lbl">Tagihan rata-rata</span><span class="kpi-val"><small>USD</small> <span data-kpi="tagihan" data-fmt="dec">0</span></span></div>
+    </div>
+    <a href="#segmen" class="scroll-cue" aria-label="Gulir ke segmen"><span></span></a>
+  </div>
+</header>
+
+<main>
+  <!-- ============ SEGMEN ============ -->
+  <section class="section wrap" id="segmen">
+    <div class="sec-head reveal">
+      <span class="sec-num">01</span>
+      <h2>Tiga Segmen</h2>
+      <p>Klik kartu untuk menyorot segmen di semua grafik.</p>
+    </div>
+    <div class="seg-grid" id="seg-grid"></div>
+  </section>
+
+  <!-- ============ VISUAL ============ -->
+  <section class="section wrap" id="visual">
+    <div class="sec-head reveal">
+      <span class="sec-num">02</span>
+      <h2>Pola Churn</h2>
+      <p>Arahkan kursor ke grafik untuk melihat angkanya.</p>
+    </div>
+
+    <div class="legend reveal" id="legend" role="group" aria-label="Sorot segmen"></div>
+
+    <div class="viz-grid">
+      <article class="card viz reveal">
+        <header><h3>Churn per Segmen</h3><span class="tag">%</span></header>
+        <div class="chart" id="c-churn"></div>
+      </article>
+      <article class="card viz reveal">
+        <header><h3>Porsi Pelanggan vs Churn</h3><span class="tag">%</span></header>
+        <div class="chart" id="c-porsi"></div>
+      </article>
+      <article class="card viz wide reveal">
+        <header><h3>Peta Pelanggan</h3><span class="tag">tenure × tagihan</span></header>
+        <div class="chart tall" id="c-scatter"></div>
+        <div class="toggle" id="scatter-toggle" role="group" aria-label="Tampilkan pelanggan">
+          <button class="chip on" data-v="all">Semua</button>
+          <button class="chip" data-v="1">Hanya churn</button>
+          <button class="chip" data-v="0">Hanya bertahan</button>
+        </div>
+      </article>
+      <article class="card viz wide reveal">
+        <header><h3>Churn per Kontrak</h3><span class="tag">%</span></header>
+        <div class="chart" id="c-kontrak"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ PROFIL ============ -->
+  <section class="section wrap" id="profil">
+    <div class="sec-head reveal">
+      <span class="sec-num">03</span>
+      <h2>Profil Segmen</h2>
+      <p>Persentase pelanggan di tiap segmen. Warna lebih pekat = lebih banyak.</p>
+    </div>
+    <div class="card reveal">
+      <div class="heat-wrap"><table class="heat" id="heat" aria-label="Profil karakteristik per segmen"></table></div>
+    </div>
+  </section>
+
+  <!-- ============ SIMULATOR ============ -->
+  <section class="section wrap" id="simulator">
+    <div class="sec-head reveal">
+      <span class="sec-num">04</span>
+      <h2>Simulator Risiko</h2>
+      <p>Pilih profil pelanggan, churn rate dihitung ulang oleh server R.</p>
+    </div>
+    <div class="sim card reveal">
+      <div class="sim-controls" id="sim-controls">
+        <div class="ctl" data-key="Contract">
+          <span class="ctl-lbl">Kontrak</span>
+          <button class="chip on" data-v="Semua">Semua</button>
+          <button class="chip" data-v="Month-to-month">Bulanan</button>
+          <button class="chip" data-v="One year">1 tahun</button>
+          <button class="chip" data-v="Two year">2 tahun</button>
+        </div>
+        <div class="ctl" data-key="InternetService">
+          <span class="ctl-lbl">Internet</span>
+          <button class="chip on" data-v="Semua">Semua</button>
+          <button class="chip" data-v="Fiber optic">Fiber</button>
+          <button class="chip" data-v="DSL">DSL</button>
+          <button class="chip" data-v="No">Tidak ada</button>
+        </div>
+        <div class="ctl" data-key="PaymentMethod">
+          <span class="ctl-lbl">Pembayaran</span>
+          <button class="chip on" data-v="Semua">Semua</button>
+          <button class="chip" data-v="Electronic check">E-check</button>
+          <button class="chip" data-v="Mailed check">Mailed check</button>
+          <button class="chip" data-v="Bank transfer (automatic)">Transfer otomatis</button>
+          <button class="chip" data-v="Credit card (automatic)">Kartu otomatis</button>
+        </div>
+        <div class="ctl" data-key="TechSupport">
+          <span class="ctl-lbl">TechSupport</span>
+          <button class="chip on" data-v="Semua">Semua</button>
+          <button class="chip" data-v="Yes">Ya</button>
+          <button class="chip" data-v="No">Tidak</button>
+        </div>
+        <button class="reset" id="sim-reset">Atur ulang</button>
+      </div>
+      <div class="sim-out">
+        <div class="gauge">
+          <svg viewBox="0 0 120 120" role="img" aria-label="Churn rate profil terpilih">
+            <circle cx="60" cy="60" r="50" class="g-bg"/>
+            <circle cx="60" cy="60" r="50" class="g-fg" id="g-fg"/>
+          </svg>
+          <div class="gauge-txt"><span id="sim-rate">–</span><small>% churn</small></div>
+        </div>
+        <p class="sim-n"><span id="sim-n">–</span> pelanggan cocok</p>
+        <div id="sim-bars" class="sim-bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AKSI ============ -->
+  <section class="section wrap" id="aksi">
+    <div class="sec-head reveal">
+      <span class="sec-num">05</span>
+      <h2>Rekomendasi</h2>
+      <p>Satu prioritas untuk tiap segmen.</p>
+    </div>
+    <div class="reko-grid">
+      <article class="card reko reveal" data-c="1">
+        <span class="reko-tag">Pertahankan</span>
+        <h3>Loyal Bundle Users</h3>
+        <ul>
+          <li>Program loyalitas dan perpanjangan kontrak sebelum habis.</li>
+          <li>Upgrade layanan, bukan diskon besar.</li>
+        </ul>
+      </article>
+      <article class="card reko reveal" data-c="2">
+        <span class="reko-tag">Upsell</span>
+        <h3>Basic Phone Users</h3>
+        <ul>
+          <li>Paket internet DSL terjangkau atau bundling.</li>
+          <li>Ajak beralih ke paperless dan autopay.</li>
+        </ul>
+      </article>
+      <article class="card reko reveal" data-c="3">
+        <span class="reko-tag">Prioritas retensi</span>
+        <h3>At-Risk Newcomers</h3>
+        <ul>
+          <li>Diskon pindah ke kontrak 1 tahun sejak awal.</li>
+          <li>Uji coba gratis OnlineSecurity &amp; TechSupport.</li>
+          <li>Insentif pindah dari e-check ke autopay.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <details>
+    <summary>Metode</summary>
+    <p>Segmen dibentuk dengan K-Prototypes (Python <i>kmodes</i>, random_state = 42, γ = 0,5) dari 2 variabel numerik terstandardisasi (tenure, MonthlyCharges) dan 16 variabel kategorik. Churn tidak dipakai untuk membentuk segmen; hubungan segmen dengan churn bersifat asosiasi. Data: Telco Customer Churn (Kaggle).</p>
+  </details>
+</footer>
+
+<div class="tip" id="tip" role="status" aria-live="polite" hidden></div>
+
+<script src="lib/d3.min.js"></script>
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="lib/motion.js"></script>
+<script src="lib/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
