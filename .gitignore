@@ -1,0 +1,8 @@
+# R / RStudio
+.RData
+.Rhistory
+.Rproj.user/
+*.Rproj
+
+# Info deploy shinyapps.io
+rsconnect/
